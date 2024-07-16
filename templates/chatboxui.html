@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbox with Image Generation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e5e5e5;
+        }
+        #chat-container {
+            width: 90%;
+            height: 90%;
+            max-width: 1600px;
+            max-height: 1400px;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        #header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #0078d7;
+            color: white;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        #header img {
+            width: 24px;
+            height: 24px;
+        }
+        .icon {
+            width: 100px;
+            height: 100px;
+            background: url('https://kinsta.com/jp/wp-content/uploads/sites/6/2022/11/http-415-error.jpeg') no-repeat center center;
+            background-size: cover;
+            margin: 20px auto;
+            border-radius: 50%;
+        }
+        #messages {
+            flex: 1;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        #messages img {
+            max-width: 100%;
+            height: auto;
+        }
+        #input-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #prompt {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        #send-btn {
+            width: 70px;
+            padding: 10px;
+            background: #0078d7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #send-btn:hover {
+            background: #005bb5;
+        }
+        #loading {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ccc;
+            border-top: 5px solid #0078d7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="chat-container">
+        <div id="header">
+            <span>Asia Network GBB Image Creator</span>
+            <img src="{{url_for('static', filename='teamicon.jpg') }}" alt="Windows Logo">
+        </div>
+        <div class="icon"></div>
+        <div id="messages"></div>
+        <div id="loading"></div>
+        <div id="input-container">
+            <input type="text" id="prompt" placeholder="Enter your prompt...">
+            <button id="send-btn" type="submit">Send</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('prompt').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('send-btn').click();
+            }
+        });
+    </script>
+    <script>
+        document.getElementById('send-btn').addEventListener('click', function() {
+            const prompt = document.getElementById('prompt').value;
+            const loading = document.getElementById('loading');
+            const messageContainer = document.getElementById('messages');
+            
+            if (!prompt) return;
+
+            loading.style.display = 'block';
+
+            fetch('http://127.0.0.1:5000/generate_image', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'text/plain'
+                },
+                body: prompt
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok ' + response.statusText);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const newMessage = document.createElement('div');
+                const image = new Image();
+                image.src = data.image_url;
+                newMessage.appendChild(image);
+                messageContainer.appendChild(newMessage);
+                messageContainer.scrollTop = messageContainer.scrollHeight; // Scroll to the bottom
+                loading.style.display = 'none';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loading.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
