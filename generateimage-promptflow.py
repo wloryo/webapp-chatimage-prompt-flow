@@ -3,6 +3,7 @@ import requests
 from PIL import Image
 from openai import AzureOpenAI
 import json
+from promptflow import tool
 
 client = AzureOpenAI(
     api_version="2024-02-01",

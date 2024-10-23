@@ -30,9 +30,9 @@ def gotemplate(filename):
 @app.route('/generate_image', methods=['POST'])
 def generate_image():
     prompt = request.data.decode('utf-8')
-    url = 'https://liang-public-project1-tonfh.eastus.inference.ml.azure.com/score'
+    url = 'https://yosemite-project-1-cgmpy.eastus.inference.ml.azure.com/score'
     # Replace this with the primary/secondary key, AMLToken, or Microsoft Entra ID token for the endpoint
-    api_key = 'Z2zDIu5oshUjshgRvyhxCPtxLAwvXBJK'
+    api_key = 'vtzUydu5yy5M5KCDVNXSarM2qOxWWlYX'
 
     # The azureml-model-deployment header will force the request to go to a specific deployment.
     # Remove this header to have the request observe the endpoint traffic rules
