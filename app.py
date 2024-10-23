@@ -35,7 +35,7 @@ def generate_image():
 
     # The azureml-model-deployment header will force the request to go to a specific deployment.
     # Remove this header to have the request observe the endpoint traffic rules
-    headers = {'Content-Type':'text/plain', 'Authorization':('Bearer '+ api_key), 'azureml-model-deployment': 'liang-public-project1-tonfh-6' }
+    headers = {'Content-Type':'text/plain', 'Authorization':('Bearer '+ api_key), 'azureml-model-deployment': 'yosemite-project-1-cgmpy-1' }
     data ={}
     data['topic'] = prompt
     body = str.encode(json.dumps(data))
