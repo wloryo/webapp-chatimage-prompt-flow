@@ -7,7 +7,6 @@ from openai import AzureOpenAI
 import json
 import urllib.request
 
-
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
 client = AzureOpenAI(
