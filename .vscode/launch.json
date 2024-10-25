@@ -5,10 +5,11 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "type": "msedge",
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
             "request": "launch",
-            "name": "Open chatboxui.html",
-            "file": "c:\\Users\\lianwang\\OneDrive - Microsoft\\Desktop\\Lab\\Openai\\webapp-chatimage-prompt-flow\\templates\\chatboxui.html"
+            "program": "c:\\Users\\lianwang\\OneDrive - Microsoft\\Desktop\\Lab\\Openai\\webapp-chatimage-prompt-flow\\app.py",
+            "console": "integratedTerminal"
         }
     ]
 }

@@ -48,7 +48,7 @@ def generate_image():
         
         json_str = result.decode('utf-8')
         urldata = json.loads(json_str)
-        image_url = urldata.get('joke')
+        image_url = urldata.get('imageurl')
         print(image_url)
         return jsonify({"image_url": image_url})
     except urllib.error.HTTPError as error:
