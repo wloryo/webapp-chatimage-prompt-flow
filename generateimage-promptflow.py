@@ -7,7 +7,7 @@ from promptflow import tool
 
 client = AzureOpenAI(
     api_version="2024-02-01",
-    api_key="f8ab62a88be842d3ac2a60ebea21fd8d",
+    api_key="xxxxx",
     azure_endpoint="https://yosemite-openai.openai.azure.com"
 )
 
