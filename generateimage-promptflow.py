@@ -1,20 +1,18 @@
 import os
 import requests
-from PIL import Image
 from openai import AzureOpenAI
 import json
 from promptflow import tool
 
 client = AzureOpenAI(
     api_version="2024-02-01",
-    api_key="xxxxx",
-    azure_endpoint="https://yosemite-openai.openai.azure.com"
+    api_key=os.environ.get("AZURE_OPENAI_API_KEY", ""),
+    azure_endpoint=os.environ.get("AZURE_OPENAI_ENDPOINT", "")
 )
 
 @tool
 def generate_image(myfinalprompt : str):
-    prompt = requests.request.data.decode('utf-8')  # Expecting the data as plain text
-    print('liang : generate_image POST')
+
     if not myfinalprompt:
         myfinalprompt = 'a close-up of a bear walking through the forest'
 
@@ -29,10 +27,6 @@ def generate_image(myfinalprompt : str):
     # print('liang json_response : ', json_response)
 
     image_url = json_response["data"][0]["url"]
-
-    print('liang image_url : ', image_url)
-
-    generated_image = requests.get(image_url).content
 
     return image_url
 
