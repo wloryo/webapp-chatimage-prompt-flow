@@ -1,17 +1,16 @@
 import os
 import requests
-from PIL import Image
 from openai import AzureOpenAI
 import json
 
 client = AzureOpenAI(
     api_version="2024-02-01",
-    api_key="xxxx",
-    azure_endpoint="https://yosemite-openai.openai.azure.com"
+    api_key=os.environ.get("AZURE_OPENAI_API_KEY", ""),
+    azure_endpoint=os.environ.get("AZURE_OPENAI_ENDPOINT", "")
 )
 
 myfinalprompt = "2 cats with 2 dogs"
-print('liang : generate_image POST')
+
 if not myfinalprompt:
     myfinalprompt = 'a close-up of a bear walking through the forest'
 
@@ -27,7 +26,5 @@ json_response = json.loads(result.model_dump_json())
 
 image_url = json_response["data"][0]["url"]
 
-print('liang image_url : ', image_url)
 
-generated_image = requests.get(image_url).content
 
