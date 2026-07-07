@@ -159,6 +159,14 @@
             
             if (!prompt) return;
 
+            const showError = (message) => {
+                const errorMessage = document.createElement('div');
+                errorMessage.style.color = '#b00020';
+                errorMessage.textContent = message;
+                messageContainer.appendChild(errorMessage);
+                messageContainer.scrollTop = messageContainer.scrollHeight;
+            };
+
             loading.style.display = 'block';
 
             fetch('http://127.0.0.1:5000/generate_image', {
@@ -168,11 +176,21 @@
                 },
                 body: prompt
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok ' + response.statusText);
+            .then(async response => {
+                let data = null;
+                try {
+                    data = await response.json();
+                } catch (parseError) {
+                    // Response body was not valid JSON; fall through to the status check below.
                 }
-                return response.json();
+                if (!response.ok) {
+                    const detail = data && data.error ? data.error : response.statusText;
+                    throw new Error('Image generation failed: ' + detail);
+                }
+                if (!data || !data.image_url) {
+                    throw new Error('The server did not return an image.');
+                }
+                return data;
             })
             .then(data => {
                 const newMessage = document.createElement('div');
@@ -185,6 +203,7 @@
             })
             .catch(error => {
                 console.error('Error:', error);
+                showError(error.message || 'Something went wrong while generating the image.');
                 loading.style.display = 'none';
             });
         });

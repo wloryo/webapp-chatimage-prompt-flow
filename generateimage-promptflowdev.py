@@ -25,9 +25,14 @@ json_response = json.loads(result.model_dump_json())
 
 # print('liang json_response : ', json_response)
 
-image_url = json_response["data"][0]["url"]
+try:
+    image_url = json_response["data"][0]["url"]
+except (KeyError, IndexError, TypeError) as error:
+    raise ValueError(f"Unexpected image generation response: {json_response}") from error
 
 print('liang image_url : ', image_url)
 
-generated_image = requests.get(image_url).content
+image_response = requests.get(image_url)
+image_response.raise_for_status()
+generated_image = image_response.content
 
