@@ -3,7 +3,10 @@ import requests
 from PIL import Image
 from openai import AzureOpenAI
 import json
+import logging
 from promptflow import tool
+
+logger = logging.getLogger(__name__)
 
 client = AzureOpenAI(
     api_version="2024-02-01",
@@ -13,8 +16,6 @@ client = AzureOpenAI(
 
 @tool
 def generate_image(myfinalprompt : str):
-    prompt = requests.request.data.decode('utf-8')  # Expecting the data as plain text
-    print('liang : generate_image POST')
     if not myfinalprompt:
         myfinalprompt = 'a close-up of a bear walking through the forest'
 
@@ -23,16 +24,15 @@ def generate_image(myfinalprompt : str):
         prompt=myfinalprompt,
         n=1
     )
-    
+
     json_response = json.loads(result.model_dump_json())
 
-    # print('liang json_response : ', json_response)
+    try:
+        image_url = json_response["data"][0]["url"]
+    except (KeyError, IndexError, TypeError) as error:
+        logger.error("Unexpected image generation response: %s", json_response)
+        raise ValueError("Image generation response did not contain an image URL.") from error
 
-    image_url = json_response["data"][0]["url"]
-
-    print('liang image_url : ', image_url)
-
-    generated_image = requests.get(image_url).content
-
+    logger.info("Generated image URL: %s", image_url)
     return image_url
 
