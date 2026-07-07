@@ -3,17 +3,14 @@ from flask_cors import CORS
 import os
 import requests
 from PIL import Image
-from openai import AzureOpenAI
 import json
 import urllib.request
 
+from azure_image import create_client
+
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
-client = AzureOpenAI(
-    api_version="2024-02-01",
-    api_key="xxxxxxx",
-    azure_endpoint="https://yosemite-openai.openai.azure.com"
-)
+client = create_client()
 
 @app.route('/')
 def index():
